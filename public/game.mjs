@@ -38,7 +38,10 @@ try {
 
 function updateLevelPicker() {
   $("level").replaceChildren(...LEVELS.map((level, index) => {
-    const option = new Option(`${index + 1} · ${level.name}${index > highest ? " (locked)" : ""}`, index);
+    let label = `${index + 1} · ${level.name}`;
+    if (index > highest) label += " (locked)";
+    else if (records.has(level.id)) label += ` · Best ${formatTime(records.get(level.id), true)}`;
+    const option = new Option(label, index);
     option.disabled = index > highest;
     return option;
   }));
