@@ -2,7 +2,7 @@
 
 Three hearts, a lantern, and a forest that follows you. Gather every amber light to open the gate. Save your pulse for the moment a root cuts off your escape.
 
-[Visit Night Arcade](https://yatharth-patel2005.github.io/Mosslight/arcade/)
+**[Play Briar Signal ↗](https://yatharth-patel-portfolio.vercel.app/creative/briar-signal/)** · [Visit Night Arcade](https://yatharth-patel2005.github.io/Mosslight/arcade/)
 
 ## Play
 
