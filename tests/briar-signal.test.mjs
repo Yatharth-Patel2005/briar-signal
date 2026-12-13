@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LEVELS } from "../public/levels.mjs";
-import { advance, formatTime, newRun, pulse, PULSE } from "../public/model.mjs";
+import { advance, formatTime, newRun, pulse, PULSE, restoreProgress } from "../public/model.mjs";
 
 const idle = { x: 0, y: 0 };
 
@@ -91,7 +91,7 @@ const escapeRoutes = [
   [139, [[59,103],[151,132],[48,337],[231,372],[372,440],[428,408],[429,276],[469,184],[585,130],[617,304],[653,285],[673,306],[791,427],[886,308],[909,160],[871,109]]]
 ];
 
-for (const [index, level] of LEVELS.entries()) {
+for (const [index, level] of LEVELS.slice(0, escapeRoutes.length).entries()) {
   test(`${level.name} has a playable route through all lights and to the exit`, () => {
     const [pulseDistance, route] = escapeRoutes[index];
     const run = newRun(level);
@@ -108,5 +108,58 @@ for (const [index, level] of LEVELS.entries()) {
     }
     assert.equal(run.collected, level.lights.length);
     assert.equal(run.status, "won");
+  });
+}
+
+test("finishing the former finale unlocks Firefly Bend and keeps best times", () => {
+  const progress = restoreProgress({ highest: 4, records: { "old-heart": 20.1, "lantern-trail": 9 } });
+  assert.equal(progress.highest, 5);
+  assert.equal(progress.records.get("old-heart"), 20.1);
+  assert.equal(progress.records.get("lantern-trail"), 9);
+  assert.equal(restoreProgress({ highest: 4, records: {} }).highest, 4);
+  assert.equal(restoreProgress({ highest: 4, records: { "old-heart": -1 } }).highest, 4);
+  assert.equal(restoreProgress(null).highest, 0);
+  assert.equal(restoreProgress({ highest: 7, records: { dawnspire: 30 } }).highest, 7);
+});
+
+test("a firefly only restores a spent pulse, once per run, without opening the gate", () => {
+  const run = newRun(LEVELS[5]);
+  const fly = run.fireflies[0];
+  Object.assign(run.player, { x: fly.x, y: fly.y });
+  assert.deepEqual(advance(run, idle, .01), []);
+  assert.equal(fly.used, false);
+  assert.ok(pulse(run));
+  assert.deepEqual(advance(run, idle, .01), ["recharge"]);
+  assert.equal(run.collected, 0);
+  assert.ok(pulse(run));
+  assert.deepEqual(advance(run, idle, .01), []);
+  assert.equal(pulse(run), false);
+  assert.equal(newRun(LEVELS[5]).fireflies[0].used, false);
+});
+
+const keyboardRoutes = {
+  "firefly-bend": [[100,124],[288,105],[468,98],[840,130],[855,280],[842,432],[482,455]],
+  "split-hollow": [[120,435],[120,112],[287,185],[480,278],[620,342],[840,435],[826,265],[840,112],[655,90],[480,85]],
+  "dawnspire": [[152,432],[141,361],[100,140],[303,112],[411,99],[475,90],[669,110],[845,130],[842,224],[818,440],[658,391],[480,270]],
+};
+
+for (const level of LEVELS.slice(escapeRoutes.length)) {
+  test(`${level.name} can be cleared with eight-way controls at 30, 60 and 120 fps`, () => {
+    for (const fps of [30, 60, 120]) {
+      const run = newRun(level);
+      for (const [x, y] of keyboardRoutes[level.id]) {
+        for (let frame = 0; frame < fps * 6 && run.status === "playing"; frame++) {
+          const dx = x - run.player.x, dy = y - run.player.y;
+          const gap = Math.hypot(dx, dy);
+          if (gap < 7) break;
+          if (run.roots.some(root => root.awake && !root.stun &&
+            Math.hypot(root.x - run.player.x, root.y - run.player.y) < 100)) pulse(run);
+          advance(run, { x: Math.round(dx / gap), y: Math.round(dy / gap) }, 1 / fps);
+        }
+      }
+      assert.equal(run.status, "won", `${level.name} at ${fps} fps`);
+      assert.equal(run.collected, level.lights.length);
+      assert.ok(run.fireflies.some(fly => fly.used));
+    }
   });
 }

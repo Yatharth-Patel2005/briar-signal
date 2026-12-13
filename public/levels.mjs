@@ -1,9 +1,10 @@
 const point = ([x, y]) => ({ x, y });
 
-function level({ start, gate, lights, roots, scenery, bogs = [], thorns = [], ...details }) {
+function level({ start, gate, lights, roots, scenery, fireflies = [], bogs = [], thorns = [], ...details }) {
   const circle = ([x, y, r]) => ({ x, y, r });
   return {
     ...details, start: point(start), gate: point(gate), lights: lights.map(point),
+    fireflies: fireflies.map(point),
     roots: roots.map(([x, y, speed]) => ({ x, y, speed })),
     scenery: scenery.map(circle), bogs: bogs.map(circle), thorns: thorns.map(circle)
   };
@@ -52,7 +53,7 @@ export const LEVELS = [
   }),
   level({
     id: "old-heart", name: "The Old Heart",
-    intro: "The oldest roots wake sooner here. Gather four lights and make for the last gate.",
+    intro: "The oldest roots wake sooner here. Gather four lights and make for the gate.",
     start: [96, 443], gate: [871, 109], wakeBonus: 20,
     lights: [[151, 132], [372, 440], [585, 130], [791, 427]],
     roots: [[261, 166, 97], [246, 375, 100], [462, 360, 105], [555, 217, 98], [702, 137, 109], [722, 416, 101], [845, 285, 112]],
@@ -60,5 +61,41 @@ export const LEVELS = [
     bogs: [[305, 228, 55], [518, 268, 55], [674, 286, 56]],
     thorns: [[285, 462, 26], [472, 453, 29], [703, 482, 27], [805, 150, 32]],
     colors: ["#483b48", "#3b303b", "#2f2e38"]
+  }),
+  level({
+    id: "firefly-bend", name: "Firefly Bend",
+    intro: "Loop around the water. Blue fireflies refill a spent pulse once each.",
+    start: [100, 438], gate: [482, 455], wakeBonus: 18,
+    lights: [[112, 124], [468, 98], [840, 130], [842, 432]],
+    fireflies: [[288, 105], [855, 280]],
+    roots: [[187, 276, 105], [269, 242, 103], [396, 187, 110], [674, 232, 106], [772, 225, 110], [755, 404, 113], [504, 373, 106]],
+    scenery: [[238, 365, 36], [343, 211, 31], [617, 309, 39], [714, 305, 31]],
+    bogs: [[345, 330, 72], [476, 263, 92], [605, 213, 53]],
+    thorns: [[179, 207, 31], [555, 160, 25], [766, 345, 27], [627, 379, 27]],
+    colors: ["#315257", "#1f4243", "#102e35"]
+  }),
+  level({
+    id: "split-hollow", name: "Split Hollow",
+    intro: "Weave between the banks. Keep a pulse ready for the central light.",
+    start: [480, 453], gate: [480, 85], wakeBonus: 22,
+    lights: [[120, 435], [120, 112], [480, 278], [840, 435], [840, 112]],
+    fireflies: [[120, 275], [287, 185], [620, 342], [826, 265]],
+    roots: [[285, 393, 100], [202, 331, 106], [191, 179, 101], [430, 198, 109], [552, 247, 105], [656, 438, 112], [780, 251, 112], [568, 141, 109]],
+    scenery: [[270, 286, 47], [690, 282, 46], [379, 140, 32], [562, 448, 30]],
+    bogs: [[349, 343, 47], [606, 212, 45]],
+    thorns: [[204, 243, 24], [474, 179, 28], [487, 377, 27], [748, 218, 24]],
+    colors: ["#573d41", "#442e39", "#332536"]
+  }),
+  level({
+    id: "dawnspire", name: "Dawnspire",
+    intro: "Gather five lights on the outer trail. Save a firefly for the rush to the center.",
+    start: [476, 466], gate: [480, 270], wakeBonus: 26,
+    lights: [[152, 432], [100, 140], [475, 90], [845, 130], [818, 440]],
+    fireflies: [[141, 361], [303, 112], [411, 99], [669, 110], [842, 224], [658, 391]],
+    roots: [[288, 390, 106], [215, 246, 110], [279, 217, 108], [398, 218, 107], [579, 161, 108], [714, 217, 109], [780, 329, 110], [561, 306, 111], [420, 301, 112]],
+    scenery: [[261, 311, 36], [326, 192, 34], [461, 372, 36], [637, 189, 31], [744, 260, 34]],
+    bogs: [[352, 294, 48], [621, 269, 45], [731, 365, 36]],
+    thorns: [[198, 349, 27], [224, 195, 26], [483, 178, 29], [704, 163, 23], [558, 403, 29], [365, 413, 26]],
+    colors: ["#5e4e34", "#46412e", "#2a362b"]
   })
 ];

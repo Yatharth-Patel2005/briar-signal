@@ -171,6 +171,17 @@ export function createRenderer(canvas) {
     }
     ctx.drawImage(backdrop, 0, 0);
     drawGate(ctx, level.gate, run.collected === run.lights.length);
+    for (const fly of run.fireflies) {
+      if (fly.used) continue;
+      const x = fly.x, y = fly.y + Math.sin(time * 3) * 3;
+      glow(ctx, x, y, 40, "#55dfff8c");
+      const wing = 5 + Math.sin(time * 14) * 1.5;
+      for (const side of [-1, 1]) {
+        ellipse(ctx, x + side * 9, y - 5, 7, wing, "#92f6ff");
+        ellipse(ctx, x + side * 7, y + 3, 5, 3, "#55bee9");
+      }
+      ellipse(ctx, x, y, 4, 8, "#ecffff");
+    }
     for (const [i, light] of run.lights.entries()) {
       if (light.taken) continue;
       const x = light.x;

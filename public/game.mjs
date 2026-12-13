@@ -1,4 +1,4 @@
-import { advance, formatTime, newRun, pulse } from "./model.mjs";
+import { advance, formatTime, newRun, pulse, restoreProgress } from "./model.mjs";
 import { LEVELS } from "./levels.mjs";
 import { createRenderer } from "./render.mjs";
 
@@ -13,8 +13,9 @@ const bindings = new Map([
   ["ArrowRight", "ArrowRight"], ["d", "ArrowRight"]
 ]);
 const progressKey = "briar-signal.progress";
-const records = new Map();
-let highest = 0;
+let saved;
+try { saved = JSON.parse(localStorage.getItem(progressKey)); } catch {}
+let { records, highest } = restoreProgress(saved);
 let levelIndex = 0;
 let run;
 let screen = "intro";
@@ -22,16 +23,6 @@ let previous = null;
 let animationFrame = 0;
 let soundOn = false;
 let audio;
-try {
-  const saved = JSON.parse(localStorage.getItem(progressKey));
-  if (Number.isInteger(saved?.highest)) {
-    highest = Math.max(0, Math.min(saved.highest, LEVELS.length - 1));
-  }
-  for (const { id } of LEVELS) {
-    const time = saved?.records?.[id];
-    if (time > 0 && Number.isFinite(time)) records.set(id, time);
-  }
-} catch {}
 try {
   const oldRecord = Number(localStorage.getItem("briar-signal.best"));
   if (!records.has(LEVELS[0].id) && oldRecord > 0 && Number.isFinite(oldRecord)) {
@@ -52,6 +43,8 @@ function updateLevelPicker() {
     return option;
   }));
   $("level").value = String(levelIndex);
+  const level = LEVELS[levelIndex];
+  $("field").setAttribute("aria-label", `${level.name}. ${level.lights.length} amber lights and an exit gate.`);
   setText("unlocked", `${highest + 1} / ${LEVELS.length} unlocked`);
 }
 
@@ -67,7 +60,7 @@ function selectLevel(index) {
 }
 $("level").addEventListener("change", event => selectLevel(Number(event.target.value)));
 
-const tones = { light: [440, 660], gate: [392, 523, 784], pulse: [220, 330], hit: [130, 95], thorn: [155, 105], won: [523, 659, 784], lost: [196, 146] };
+const tones = { recharge: [523, 784, 1047], light: [440, 660], gate: [392, 523, 784], pulse: [220, 330], hit: [130, 95], thorn: [155, 105], won: [523, 659, 784], lost: [196, 146] };
 function playTone(name) {
   if (!soundOn || !audio || audio.state !== "running") return;
   for (const [index, frequency] of (tones[name] || []).entries()) {
@@ -212,6 +205,7 @@ for (const button of touchControls) {
 
 function handleEvent(event) {
   playTone(event);
+  if (event === "recharge") setText("status", "Firefly collected. Pulse ready!");
   if (event === "light") setText("status", `${run.collected} lights collected. The roots are moving faster.`);
   if (event === "locked") {
     const remaining = run.lights.length - run.collected;

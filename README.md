@@ -2,7 +2,7 @@
 
 Three hearts, a lantern, and a forest that follows you. Gather every amber light to open the gate. Save your pulse for the moment a root cuts off your escape.
 
-**[Play Briar Signal ↗](https://yatharth-patel-portfolio.vercel.app/creative/briar-signal/)** · [Visit Night Arcade](https://yatharth-patel2005.github.io/Mosslight/arcade/)
+**[Play Briar Signal ↗](https://briar-signal.vercel.app/)** · [Visit Night Arcade](https://yatharth-patel2005.github.io/Mosslight/arcade/)
 
 ## Play
 
@@ -12,7 +12,15 @@ Three hearts, a lantern, and a forest that follows you. Gather every amber light
 | Stun nearby roots | Space | Pulse |
 | Pause or resume | Esc | Pause or Resume |
 
-Start on **Lantern Trail**. Each escape unlocks the next stage, from **Mosswater** through **Thornwake** and **Moonfen** to **The Old Heart**. Pools slow you down and brambles cost a heart. Use the level picker to replay a stage and beat your time.
+Start on **Lantern Trail** and clear eight stages. Each escape unlocks the next clearing. Pools slow you down and brambles cost a heart. Use the level picker to replay a stage and beat your time.
+
+After **The Old Heart**, watch for blue fireflies. Each one instantly recharges a spent pulse once per run. You can leave them for later if your pulse is ready.
+
+| Stage | Route tip |
+| --- | --- |
+| 6 · Firefly Bend | Follow the banks around the central pools and turn back toward the southern gate. |
+| 7 · Split Hollow | Grab the middle light as you cross between the two banks. |
+| 8 · Dawnspire | Sweep the outer trail for five lights and save a pulse for the central gate. |
 
 Unlocked levels and records stay in the current browser on this domain. A different browser or website starts with a fresh record.
 

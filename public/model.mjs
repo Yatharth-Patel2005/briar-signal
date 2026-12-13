@@ -6,10 +6,24 @@ export const PULSE = { radius: 164, stun: 1.8, cooldown: 5 };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
 
+export function restoreProgress(saved) {
+  let highest = Number.isInteger(saved?.highest) ? clamp(saved.highest, 0, LEVELS.length - 1) : 0;
+  const records = new Map();
+  for (const [index, level] of LEVELS.entries()) {
+    const time = saved?.records?.[level.id];
+    if (!Number.isFinite(time) || time <= 0) continue;
+    records.set(level.id, time);
+    // A clear of the former final stage counts when new levels are added.
+    if (index === highest && index + 1 < LEVELS.length) highest++;
+  }
+  return { highest, records };
+}
+
 export function newRun(level = LEVELS[0]) {
   return {
     status: "playing", level,
     player: { ...level.start, facing: 0, hearts: 3, grace: 0 },
+    fireflies: level.fireflies.map(fly => ({ ...fly, used: false })),
     lights: level.lights.map(light => ({ ...light, taken: false })),
     roots: level.roots.map(root => ({ ...root, awake: false, stun: 0 })),
     collected: 0, time: 0, cooldown: 0, wave: null, atGate: false
@@ -53,6 +67,15 @@ export function advance(run, direction, seconds) {
     const pace = (bogged ? 104 : 178) * dt / Math.max(strength, 1);
     movePlayer(player, level.scenery, direction.x * pace, direction.y * pace);
     player.facing = Math.atan2(direction.y, direction.x);
+  }
+
+  if (run.cooldown > 0) {
+    const fly = run.fireflies.find(f => !f.used && distance(f, player) <= 24);
+    if (fly) {
+      fly.used = true;
+      run.cooldown = 0;
+      events.push("recharge");
+    }
   }
 
   for (const light of run.lights) {
