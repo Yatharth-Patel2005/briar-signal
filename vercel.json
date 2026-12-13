@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "public",
+  "buildCommand": "node --test tests/briar-signal.test.mjs"
+}

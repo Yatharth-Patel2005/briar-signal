@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b130f">
+  <meta name="description" content="Gather lights across five forest levels, hold off the moving roots, and escape the forest in Briar Signal.">
+  <title>Briar Signal · Yatharth Patel</title>
+  <link rel="stylesheet" href="./game.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="https://yatharth-patel2005.github.io/Mosslight/arcade/">← Night Arcade</a>
+      <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    </header>
+    <div class="heading">
+      <div>
+        <h1>Briar Signal</h1>
+        <p>Collect the lights. Reach the gate before the roots catch you.</p>
+      </div>
+      <button id="pause" type="button" aria-keyshortcuts="Escape" disabled>Pause</button>
+    </div>
+    <section class="game" aria-label="Briar Signal game">
+      <div class="levelbar">
+        <label for="level">Forest level</label>
+        <select id="level"><option>1 · Lantern Trail</option></select>
+        <span id="unlocked" aria-live="polite">1 / 5 unlocked</span>
+      </div>
+      <div class="metrics">
+        <div><span>Life</span><strong id="hearts" aria-label="3 of 3 lives">♥ ♥ ♥</strong></div>
+        <div><span>Lights</span><strong id="lights">0 / 3</strong></div>
+        <div><span>Time</span><strong id="time">00:00</strong></div>
+        <div class="best"><span>Best</span><strong id="best" aria-describedby="level">—</strong></div>
+      </div>
+      <div class="stage">
+        <canvas id="field" width="960" height="560" role="img" aria-label="Top-down forest clearing with three lights and an exit gate.">
+          Briar Signal requires a browser with canvas support.
+        </canvas>
+        <div id="panel" class="panel">
+          <h2 id="panel-title">The forest is listening.</h2>
+          <p id="panel-text">Keep moving. A lantern pulse stops nearby roots for a moment.</p>
+          <button id="action" class="primary" type="button">Enter the forest</button>
+          <button id="restart" type="button" hidden>Restart run</button>
+          <button id="replay" type="button" hidden>Replay level</button>
+        </div>
+      </div>
+      <div class="gamebar">
+        <p id="status" role="status" aria-live="polite">Collect the three amber lights to open the gate.</p>
+        <button id="pulse" type="button" aria-keyshortcuts="Space" disabled><span id="pulse-label">Pulse</span> <kbd>Space</kbd></button>
+      </div>
+    </section>
+    <div class="touch" role="group" aria-label="Touch movement controls">
+      <button type="button" disabled data-key="ArrowUp" aria-label="Move up">↑</button>
+      <button type="button" disabled data-key="ArrowLeft" aria-label="Move left">←</button>
+      <button type="button" disabled data-key="ArrowDown" aria-label="Move down">↓</button>
+      <button type="button" disabled data-key="ArrowRight" aria-label="Move right">→</button>
+    </div>
+    <p class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move</span><span><kbd>Space</kbd> to pulse</span><span><kbd>Esc</kbd> to pause</span></p>
+    <noscript><p>Enable JavaScript to play Briar Signal.</p></noscript>
+  </main>
+</body>
+</html>
