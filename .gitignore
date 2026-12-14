@@ -1,0 +1,9 @@
+# Local deployment state and configuration
+/.vercel/
+.env
+.env.local
+.env.*.local
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
