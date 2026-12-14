@@ -130,6 +130,15 @@ function hit(run, events, source) {
   }
 }
 
+export function finishSummary(seconds, previousBest) {
+  const finish = `Escaped in ${formatTime(seconds, true)}.`;
+  if (previousBest === undefined) return finish + " First clear!";
+  const delta = Math.floor(seconds * 10) - Math.floor(previousBest * 10);
+  if (delta === 0) return finish + " Matched your best to the tenth.";
+  const gap = (Math.abs(delta) / 10).toFixed(1);
+  return finish + (delta < 0 ? ` New personal best by ${gap}s!` : ` ${gap}s behind your best.`);
+}
+
 export function formatTime(seconds, showTenths = false) {
   const whole = Math.floor(seconds);
   const clock = String(Math.floor(whole / 60)).padStart(2, "0") + ":" + String(whole % 60).padStart(2, "0");

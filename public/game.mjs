@@ -1,4 +1,4 @@
-import { advance, formatTime, newRun, pulse, restoreProgress } from "./model.mjs";
+import { advance, finishSummary, formatTime, newRun, pulse, restoreProgress } from "./model.mjs";
 import { LEVELS } from "./levels.mjs";
 import { createRenderer } from "./render.mjs";
 
@@ -232,7 +232,7 @@ function handleEvent(event) {
     } catch {}
     updateLevelPicker();
     showPanel("won", next ? "You made it out." : "The forest is behind you.",
-      `Escaped in ${formatTime(run.time, true)}.${record ? " New personal best." : ""}`,
+      finishSummary(run.time, best),
       next ? `Continue to ${next.name}` : "Play again");
 
   }

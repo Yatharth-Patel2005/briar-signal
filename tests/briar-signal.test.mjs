@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LEVELS } from "../public/levels.mjs";
-import { advance, formatTime, newRun, pulse, PULSE, restoreProgress } from "../public/model.mjs";
+import { advance, finishSummary, formatTime, newRun, pulse, PULSE, restoreProgress } from "../public/model.mjs";
 
 const idle = { x: 0, y: 0 };
 
@@ -163,3 +163,10 @@ for (const level of LEVELS.slice(escapeRoutes.length)) {
     }
   });
 }
+
+test("finish compares the two displayed times across a minute boundary", () => {
+  assert.equal(finishSummary(60.11), "Escaped in 01:00.1. First clear!");
+  assert.equal(finishSummary(59.99, 60.11), "Escaped in 00:59.9. New personal best by 0.2s!");
+  assert.equal(finishSummary(60.11, 59.99), "Escaped in 01:00.1. 0.2s behind your best.");
+  assert.equal(finishSummary(60.11, 60.19), "Escaped in 01:00.1. Matched your best to the tenth.");
+});
