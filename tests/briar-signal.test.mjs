@@ -170,3 +170,12 @@ test("finish compares the two displayed times across a minute boundary", () => {
   assert.equal(finishSummary(60.11, 59.99), "Escaped in 01:00.1. 0.2s behind your best.");
   assert.equal(finishSummary(60.11, 60.19), "Escaped in 01:00.1. Matched your best to the tenth.");
 });
+
+test("valid best times recover unlocked stages if the saved highest value is missing", () => {
+  const progress = restoreProgress({ records: { "old-heart": 20.1, "dawnspire": -1 } });
+  assert.equal(progress.highest, 5);
+  assert.equal(progress.records.get("old-heart"), 20.1);
+  assert.equal(progress.records.has("dawnspire"), false);
+  assert.equal(restoreProgress({ highest: 6, records: { "old-heart": 20.1 } }).highest, 6);
+  assert.equal(restoreProgress({ highest: "invalid", records: { dawnspire: 30 } }).highest, LEVELS.length - 1);
+});
