@@ -13,8 +13,9 @@ export function restoreProgress(saved) {
     const time = saved?.records?.[level.id];
     if (!Number.isFinite(time) || time <= 0) continue;
     records.set(level.id, time);
-    // A clear of the former final stage counts when new levels are added.
-    if (index === highest && index + 1 < LEVELS.length) highest++;
+    // A recorded clear proves the next stage was unlocked, even if the
+    // separately saved highest index is missing or stale after an upgrade.
+    highest = Math.max(highest, Math.min(index + 1, LEVELS.length - 1));
   }
   return { highest, records };
 }
